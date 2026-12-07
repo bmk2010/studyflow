@@ -1,0 +1,258 @@
+@import 'tailwindcss';
+
+/* Dark palette (default) */
+:root {
+  color-scheme: dark;
+
+  --c-ink-950: #07080b;
+  --c-ink-900: #0b0c11;
+  --c-ink-850: #0f1117;
+  --c-ink-800: #13151d;
+  --c-ink-750: #181b24;
+  --c-ink-700: #1e212c;
+  --c-ink-600: #2a2e3b;
+  --c-ink-500: #3d4252;
+
+  --c-mist-100: #f4f5fa;
+  --c-mist-300: #c3c7d6;
+  --c-mist-400: #9aa0b5;
+  --c-mist-500: #737a91;
+  --c-mist-600: #565d71;
+
+  /* Overlay color for hairline borders and subtle fills (white in dark mode). */
+  --c-line: #ffffff;
+
+  --app-glow-1: rgba(124, 108, 255, 0.16);
+  --app-glow-2: rgba(69, 224, 176, 0.08);
+  --app-selection: rgba(124, 108, 255, 0.32);
+  --app-scrollbar: #262a36;
+  --app-scrollbar-hover: #343949;
+
+  --shadow-card: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 24px 60px -50px rgba(0, 0, 0, 0.9);
+
+  --chart-grid: rgba(255, 255, 255, 0.05);
+  --chart-cursor: rgba(255, 255, 255, 0.12);
+  --chart-cursor-fill: rgba(255, 255, 255, 0.035);
+  --chart-tick: #737a91;
+  --chart-tick-muted: #565d71;
+  --chart-track: rgba(255, 255, 255, 0.07);
+
+  --c-brand-300: #b3aaff;
+  --c-brand-400: #9a8dff;
+  --c-brand-500: #7c6cff;
+  --c-brand-600: #6552f0;
+  --c-mint-400: #45e0b0;
+  --c-mint-500: #22c79a;
+  --c-amber-400: #ffc061;
+  --c-coral-400: #ff7a8a;
+}
+
+/* Light palette */
+:root.light {
+  color-scheme: light;
+
+  --c-ink-950: #f4f5fa;
+  --c-ink-900: #ffffff;
+  --c-ink-850: #ffffff;
+  --c-ink-800: #ffffff;
+  --c-ink-750: #f7f8fc;
+  --c-ink-700: #eef0f6;
+  --c-ink-600: #e0e3ec;
+  --c-ink-500: #c9cedb;
+
+  --c-mist-100: #14161f;
+  --c-mist-300: #3c4254;
+  --c-mist-400: #565d71;
+  --c-mist-500: #6b7288;
+  --c-mist-600: #868da1;
+
+  --c-line: #0a0c12;
+
+  --app-glow-1: rgba(124, 108, 255, 0.12);
+  --app-glow-2: rgba(34, 199, 154, 0.09);
+  --app-selection: rgba(124, 108, 255, 0.22);
+  --app-scrollbar: #d3d7e3;
+  --app-scrollbar-hover: #bcc2d2;
+
+  --shadow-card: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 18px 48px -34px rgba(23, 27, 51, 0.35);
+
+  --chart-grid: rgba(15, 18, 32, 0.07);
+  --chart-cursor: rgba(15, 18, 32, 0.18);
+  --chart-cursor-fill: rgba(15, 18, 32, 0.04);
+  --chart-tick: #6b7288;
+  --chart-tick-muted: #868da1;
+  --chart-track: rgba(15, 18, 32, 0.08);
+
+  --c-brand-300: #5b48d4;
+  --c-brand-400: #6a57f5;
+  --c-brand-500: #6f5cf5;
+  --c-brand-600: #5a45e0;
+  --c-mint-400: #0c9468;
+  --c-mint-500: #0a8460;
+  --c-amber-400: #b0731a;
+  --c-coral-400: #d94460;
+}
+
+@theme {
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  --color-ink-950: var(--c-ink-950);
+  --color-ink-900: var(--c-ink-900);
+  --color-ink-850: var(--c-ink-850);
+  --color-ink-800: var(--c-ink-800);
+  --color-ink-750: var(--c-ink-750);
+  --color-ink-700: var(--c-ink-700);
+  --color-ink-600: var(--c-ink-600);
+  --color-ink-500: var(--c-ink-500);
+
+  --color-mist-100: var(--c-mist-100);
+  --color-mist-200: var(--c-mist-300);
+  --color-mist-300: var(--c-mist-300);
+  --color-mist-400: var(--c-mist-400);
+  --color-mist-500: var(--c-mist-500);
+  --color-mist-600: var(--c-mist-600);
+  --color-line: var(--c-line);
+
+  --color-brand-300: var(--c-brand-300);
+  --color-brand-400: var(--c-brand-400);
+  --color-brand-500: var(--c-brand-500);
+  --color-brand-600: var(--c-brand-600);
+
+  --color-mint-400: var(--c-mint-400);
+  --color-mint-500: var(--c-mint-500);
+
+  --color-amberx-400: var(--c-amber-400);
+  --color-coral-400: var(--c-coral-400);
+
+  --radius-4xl: 1.75rem;
+
+  --animate-fade-up: fade-up 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-fade-in: fade-in 0.3s ease both;
+  --animate-scale-in: scale-in 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-pulse-soft: pulse-soft 2.6s ease-in-out infinite;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes pulse-soft {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@layer base {
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    color-scheme: dark;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  html.light {
+    color-scheme: light;
+  }
+
+  body {
+    @apply bg-ink-950 text-mist-100 font-sans antialiased;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'ss01';
+    min-height: 100dvh;
+    background-image:
+      radial-gradient(900px 520px at 12% -10%, var(--app-glow-1), transparent 65%),
+      radial-gradient(760px 480px at 96% 4%, var(--app-glow-2), transparent 62%);
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    transition: background-color 0.2s ease, color 0.2s ease;
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  @media (max-width: 768px), (pointer: coarse) {
+    body {
+      background-attachment: scroll;
+    }
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply tracking-[-0.02em];
+  }
+
+  ::selection {
+    background: var(--app-selection);
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--color-brand-400);
+    outline-offset: 2px;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--app-scrollbar);
+    border-radius: 999px;
+    border: 2px solid transparent;
+    background-clip: content-box;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--app-scrollbar-hover);
+    background-clip: content-box;
+  }
+
+  input[type='number']::-webkit-outer-spin-button,
+  input[type='number']::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+}
+
+@utility surface {
+  @apply bg-ink-850/80 border border-line/[0.06] backdrop-blur-xl;
+}
+
+@utility text-balance-pretty {
+  text-wrap: pretty;
+}

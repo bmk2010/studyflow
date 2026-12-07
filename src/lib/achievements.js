@@ -1,0 +1,162 @@
+import { formatDuration } from './date.js'
+
+/**
+ * Achievement definitions. Each one derives its state from real usage stats
+ * so nothing here can be "fake" — progress is always computed live.
+ */
+export const ACHIEVEMENTS = [
+  {
+    id: 'first-session',
+    title: 'First Focus',
+    description: 'Complete your first study session.',
+    icon: 'Sparkles',
+    tier: 'bronze',
+    target: 1,
+    value: (stats) => stats.totalSessions,
+    progressLabel: (value) => `${value}/1 sessions`,
+  },
+  {
+    id: 'one-hour',
+    title: 'One Hour In',
+    description: 'Bank 60 minutes of focused study.',
+    icon: 'Clock',
+    tier: 'bronze',
+    target: 60,
+    value: (stats) => stats.totalMinutes,
+    progressLabel: (value) => `${formatDuration(value)} / 1h`,
+  },
+  {
+    id: 'ten-hours',
+    title: 'Deep Work',
+    description: 'Reach 10 hours of total study time.',
+    icon: 'Brain',
+    tier: 'silver',
+    target: 600,
+    value: (stats) => stats.totalMinutes,
+    progressLabel: (value) => `${formatDuration(value)} / 10h`,
+  },
+  {
+    id: 'fifty-hours',
+    title: 'Century Club',
+    description: 'Reach 50 hours of total study time.',
+    icon: 'Trophy',
+    tier: 'gold',
+    target: 3000,
+    value: (stats) => stats.totalMinutes,
+    progressLabel: (value) => `${formatDuration(value)} / 50h`,
+  },
+  {
+    id: 'streak-3',
+    title: 'Streak Starter',
+    description: 'Study three days in a row.',
+    icon: 'Flame',
+    tier: 'bronze',
+    target: 3,
+    value: (stats) => stats.longestStreak,
+    progressLabel: (value) => `${value}/3 days`,
+  },
+  {
+    id: 'streak-7',
+    title: 'Unstoppable',
+    description: 'Keep a 7-day study streak.',
+    icon: 'Zap',
+    tier: 'silver',
+    target: 7,
+    value: (stats) => stats.longestStreak,
+    progressLabel: (value) => `${value}/7 days`,
+  },
+  {
+    id: 'streak-30',
+    title: 'Marathon Mind',
+    description: 'Keep a 30-day study streak.',
+    icon: 'Mountain',
+    tier: 'gold',
+    target: 30,
+    value: (stats) => stats.longestStreak,
+    progressLabel: (value) => `${value}/30 days`,
+  },
+  {
+    id: 'tasks-10',
+    title: 'Task Master',
+    description: 'Complete 10 tasks.',
+    icon: 'ListChecks',
+    tier: 'silver',
+    target: 10,
+    value: (stats) => stats.completedTasks,
+    progressLabel: (value) => `${value}/10 tasks`,
+  },
+  {
+    id: 'subjects-3',
+    title: 'Well Organized',
+    description: 'Track three different subjects.',
+    icon: 'Library',
+    tier: 'bronze',
+    target: 3,
+    value: (stats) => stats.subjectsCount,
+    progressLabel: (value) => `${value}/3 subjects`,
+  },
+  {
+    id: 'goal-days-5',
+    title: 'Goal Getter',
+    description: 'Hit your daily study goal five times.',
+    icon: 'Target',
+    tier: 'silver',
+    target: 5,
+    value: (stats) => stats.daysMeetingGoal,
+    progressLabel: (value) => `${value}/5 days`,
+  },
+  {
+    id: 'sessions-25',
+    title: 'Committed',
+    description: 'Complete 25 study sessions.',
+    icon: 'CalendarCheck',
+    tier: 'silver',
+    target: 25,
+    value: (stats) => stats.totalSessions,
+    progressLabel: (value) => `${value}/25 sessions`,
+  },
+  {
+    id: 'long-session',
+    title: 'Flow State',
+    description: 'Finish a single session of 90 minutes or more.',
+    icon: 'Waves',
+    tier: 'silver',
+    target: 90,
+    value: (stats) => Math.round(stats.longestSessionMinutes),
+    progressLabel: (value) => `${formatDuration(value)} / 1h 30m`,
+  },
+  {
+    id: 'pomodoro-20',
+    title: 'Pomodoro Pro',
+    description: 'Complete 20 Pomodoro focus sessions.',
+    icon: 'Timer',
+    tier: 'silver',
+    target: 20,
+    value: (stats) => stats.pomodoroSessions,
+    progressLabel: (value) => `${value}/20 pomodoros`,
+  },
+  {
+    id: 'days-50',
+    title: 'Habit Formed',
+    description: 'Study on 50 different days.',
+    icon: 'Sunrise',
+    tier: 'gold',
+    target: 50,
+    value: (stats) => stats.activeDays,
+    progressLabel: (value) => `${value}/50 days`,
+  },
+]
+
+export function evaluateAchievements(stats) {
+  return ACHIEVEMENTS.map((achievement) => {
+    const value = Math.round(achievement.value(stats) || 0)
+    const unlocked = value >= achievement.target
+    return {
+      ...achievement,
+      value,
+      unlocked,
+      percent: Math.min(100, Math.round((value / achievement.target) * 100)),
+      progressLabel: achievement.progressLabel(value),
+    }
+  })
+}

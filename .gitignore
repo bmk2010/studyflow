@@ -1,0 +1,21 @@
+﻿# Dependencies / build
+node_modules/
+dist/
+
+# Local environment (Supabase keys)
+.env
+.env.local
+.env.*.local
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Android signing
+*.jks
+*.keystore
